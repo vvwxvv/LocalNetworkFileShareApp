@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2P SHARE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      media="print" onload="this.media='all'">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black:  #0a0a0a;  --white:  #f5f4f0;
+  --gray-1: #1a1a1a;  --gray-2: #2e2e2e;  --gray-3: #555;
+  --gray-4: #888;     --gray-5: #bbb;     --gray-6: #ddd;  --gray-7: #ebebeb;
+  --mono: 'DM Mono', 'Courier New', monospace;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+html { font-size: 14px; }
+body {
+  background: var(--white); color: var(--black);
+  font-family: var(--sans); font-weight: 300;
+  min-height: 100vh; display: flex;
+  align-items: center; justify-content: center; padding: 24px;
+}
+.card { width: 100%; max-width: 440px; animation: up .25s ease-out; }
+@keyframes up { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:none} }
+
+/* ── Greeting ── */
+.greeting-section { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--gray-6); }
+.hello             { font-size: 26px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; }
+.greeting-text     { font-size: 13px; color: var(--gray-3); font-style: italic; line-height: 1.6; }
+.greeting-author   { font-family: var(--mono); font-size: 10px; color: var(--gray-5); margin-top: 4px; letter-spacing: .06em; }
+
+/* ── Machine info ── */
+.machine-info {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; background: var(--gray-7);
+  border-radius: 2px; margin-bottom: 24px;
+}
+.machine-icon    { font-size: 18px; flex-shrink: 0; }
+.machine-details { flex: 1; min-width: 0; }
+.machine-name {
+  font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--black);
+  letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.machine-ip    { font-family: var(--mono); font-size: 10px; color: var(--gray-4); margin-top: 2px; }
+.machine-badge {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 8px; border: 1px solid var(--gray-5); color: var(--gray-4);
+  border-radius: 20px; flex-shrink: 0;
+}
+
+/* ── URL block ── */
+.url-block     { margin-bottom: 20px; }
+.section-label {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gray-4);
+  margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.label-dot         { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.label-dot.local   { background: #4caf50; }
+.label-dot.network { background: var(--gray-5); }
+
+.url-row  {
+  display: flex; align-items: stretch;
+  border: 1px solid var(--gray-6); border-radius: 2px; overflow: hidden;
+}
+.url-text {
+  flex: 1; font-family: var(--mono); font-size: 12px; color: var(--gray-3);
+  padding: 11px 14px; word-break: break-all; line-height: 1.5;
+}
+.copy-btn {
+  flex-shrink: 0; background: none; border: none;
+  border-left: 1px solid var(--gray-6); padding: 0 14px;
+  cursor: pointer; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .08em; color: var(--gray-4);
+  transition: background .15s, color .15s; display: flex; align-items: center;
+}
+.copy-btn:hover { background: var(--black); color: var(--white); border-left-color: var(--black); }
+.copy-btn.copied { color: #4caf50; }
+
+/* ── Button ── */
+.enter-btn {
+  display: block; width: 100%; padding: 13px; margin-top: 8px;
+  background: var(--black); color: var(--white); border: none; border-radius: 2px;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  cursor: pointer; text-align: center; text-decoration: none;
+  transition: background .15s, transform .1s;
+}
+.enter-btn:hover  { background: var(--gray-1); transform: translateY(-1px); }
+.enter-btn:active { transform: none; }
+.enter-btn.ghost  {
+  background: none; color: var(--gray-3);
+  border: 1px solid var(--gray-6); margin-top: 8px;
+}
+.enter-btn.ghost:hover { background: var(--gray-7); color: var(--black); border-color: var(--gray-5); }
+
+/* ── Notice ── */
+.notice-text {
+  font-family: var(--mono); font-size: 9px; color: var(--gray-5);
+  letter-spacing: .05em; line-height: 1.8; margin-top: 10px;
+}
+.notice-text code {
+  background: var(--gray-7); padding: 1px 5px;
+  border-radius: 2px; font-size: 9px; color: var(--gray-3);
+}
+
+.divider { border: none; border-top: 1px solid var(--gray-6); margin: 22px 0; }
+
+/* ── Toast ── */
+#toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--black); color: var(--white);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; padding: 8px 18px; border-radius: 20px;
+  opacity: 0; transition: all .2s; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="greeting-section">
+    <div class="hello"          id="hello-text"></div>
+    <div class="greeting-text"  id="greeting-text"></div>
+    <div class="greeting-author"id="greeting-author"></div>
+  </div>
+
+  <div class="machine-info">
+    <span class="machine-icon">🖥</span>
+    <div class="machine-details">
+      <div class="machine-name">{{ node_id }}</div>
+      <div class="machine-ip">{{ node_ip }}</div>
+    </div>
+    <span class="machine-badge" id="machine-badge"></span>
+  </div>
+
+  <div class="url-block">
+    <div class="section-label">
+      <span class="label-dot local"></span>
+      <span id="label-local"></span>
+    </div>
+    <div class="url-row">
+      <span class="url-text">{{ local_url }}</span>
+      <button class="copy-btn" onclick="copy(this,'{{ local_url }}')">copy</button>
+    </div>
+    <a class="enter-btn" id="btn-local" href="{{ local_url }}"></a>
+    <p class="notice-text" id="notice-local"></p>
+  </div>
+
+  {% if network_url %}
+  <hr class="divider">
+  <div class="url-block">
+    <div class="section-label">
+      <span class="label-dot network"></span>
+      <span id="label-network"></span>
+    </div>
+    <div class="url-row">
+      <span class="url-text">{{ network_url }}</span>
+      <button class="copy-btn" onclick="copy(this,'{{ network_url }}')">copy</button>
+    </div>
+    <a class="enter-btn ghost" id="btn-network" href="{{ network_url }}"></a>
+    <p class="notice-text" id="notice-network"></p>
+  </div>
+  {% endif %}
+
+</div>
+<div id="toast">copied</div>
+
+<!-- ── Greetings list: edit web/components/greetings.js to customise ── -->
+<script src="/greetings.js"></script>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   UI CONFIG
+   Edit anything here to customise every visible string.
+   ════════════════════════════════════════════════════════════ */
+const UI = {
+
+  greeting: {
+    hello: "Hello",             // main heading text
+  },
+
+  machine: {
+    badge: "this node",            // tag shown next to hostname / IP
+  },
+
+  local: {
+    sectionLabel: "This machine",  // section heading above local URL
+    buttonLabel:  "ENTER",         // primary button text
+    notice:       null,            // notice below button — null to hide
+  },
+
+  network: {
+    sectionLabel: "LAN peers",     // section heading above network URL
+    buttonLabel:  "ENTER",         // secondary button text
+    notice: "Share this URL with other devices on the same Wi‑Fi / LAN.",
+    firewallNote: true,            // append firewall command — true | false
+  },
+
+};
+/* ════════════════════════════════════════════════════════════ */
+
+
+/* ── Apply config to DOM ─────────────────────────────────── */
+function applyConfig() {
+  _set('hello-text',    UI.greeting.hello);
+  _set('machine-badge', UI.machine.badge);
+  _set('label-local',   UI.local.sectionLabel);
+  _set('btn-local',     UI.local.buttonLabel);
+  _setNotice('notice-local', UI.local.notice, false);
+
+  _set('label-network',   UI.network.sectionLabel);
+  _set('btn-network',     UI.network.buttonLabel);
+  _setNotice('notice-network', UI.network.notice, UI.network.firewallNote);
+}
+
+function _set(id, text) {
+  const el = document.getElementById(id);
+  if (el && text != null) el.textContent = text;
+}
+
+function _setNotice(id, text, showFirewall) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!text && !showFirewall) { el.style.display = 'none'; return; }
+  let html = text || '';
+  if (showFirewall) {
+    html += (html ? '<br>' : '') +
+      'If blocked, run in PowerShell (Admin):<br>' +
+      '<code>New-NetFirewallRule -DisplayName "GalleryShare" ' +
+      '-Direction Inbound -Protocol TCP -LocalPort 8765,8766 -Action Allow</code>';
+  }
+  el.innerHTML = html;
+}
+
+/* ── Apply greeting from greetings.js ───────────────────── */
+function applyGreeting() {
+  const g = randomGreeting();   // defined in greetings.js
+  document.getElementById('greeting-text').textContent =
+    '\u201c' + g.text + '\u201d';
+  document.getElementById('greeting-author').textContent =
+    g.author ? '— ' + g.author : '';
+}
+
+/* ── Copy helper ─────────────────────────────────────────── */
+function copy(btn, url) {
+  navigator.clipboard.writeText(url).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1800);
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  });
+}
+
+/* ── Boot ───────────────────────────────────────────────── */
+applyConfig();
+applyGreeting();
+</script>
+</body>
+</html>
